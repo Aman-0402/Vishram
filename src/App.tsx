@@ -1,0 +1,47 @@
+import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
+import { Day } from "./Day";
+import { Header, NAV } from "./Header";
+import { Home } from "./Home";
+import { whatsappUrl } from "./logic.js";
+import { href, page } from "./nav";
+import { About, Contact, Gallery } from "./Pages";
+import { DEVELOPER, PLACE } from "./site";
+import { Stay } from "./Stay";
+
+const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
+const PAGES = { home: Home, stay: Stay, day: Day, gallery: Gallery, about: About, contact: Contact };
+
+export default function App() {
+  const Page = PAGES[page];
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <Header />
+
+      <main id="main"><Page /></main>
+
+      <footer>
+        <div className="wrap">
+          <div>
+            <p className="brand">{PLACE.name}</p>
+            <p>{PLACE.tagline}</p>
+            <p>Check-in from 12 noon, check-out by 11 am.</p>
+          </div>
+          <nav aria-label="Footer pages">
+            {NAV.map(({ label, slug }) => <a key={label} href={href(slug)}>{label}</a>)}
+          </nav>
+          <p>Sample website by <a href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
+        </div>
+      </footer>
+
+      {/* The stay page has its own price bar there. */}
+      {page !== "stay" && (
+        <nav aria-label="Quick actions" className="quick">
+          <a className="btn" href={`tel:+91${PLACE.phone}`}><Phone size={18} aria-hidden />Call</a>
+          <a className="btn" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+          <a className="btn main" href={href("stay/")}><CalendarCheck size={18} aria-hidden />Book</a>
+        </nav>
+      )}
+    </>
+  );
+}
