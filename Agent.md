@@ -39,6 +39,7 @@ To remake the film: in the dev server call `const f = mountFilm(720, 2)` from `s
 
 ## Progress
 
+- 2026-12-22: `recover.ts` (a build plugin) adds `recover.js` to every page: if a script or stylesheet of the site 404s after a deploy (old cached HTML), the page reloads once by itself instead of staying blank.
 - 2026-12-22: first version: opening film, home with date search, booking with calendar and live price, a day here, gallery, about, contact.
 
 ## Still to do
