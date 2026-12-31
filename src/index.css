@@ -94,6 +94,8 @@ button:disabled { cursor: default; opacity: 0.4; }
 .top .pages a[aria-current="page"] { border-color: var(--amber); }
 footer { background: var(--deep); color: var(--muted); padding-block: 3rem; border-top: 1px solid var(--line); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+footer .wrap.foot-domain { display: block; margin-top: 1.5rem; }
+footer .wrap.foot-domain > p { max-width: 42rem; margin: 0; justify-self: start; }
 footer .brand { display: block; margin-bottom: 0.25rem; }
 footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; align-content: flex-start; }
 footer nav a { padding-block: 0.3rem; }
